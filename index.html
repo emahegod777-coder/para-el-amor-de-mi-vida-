@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para el amor de mi vida ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  margin:0;
+  overflow:hidden;
+  font-family: 'Quicksand', sans-serif;
+  background: #f8e6e0;
+}
+
+/* --- EFECTO "TE AMO" --- */
+#te-amo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50; 
+  background: #f8e6e0; 
+}
+
+.container { 
+  position:relative; 
+  width:100%; 
+  height:100vh; 
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+/* SECCIÓN SUPERIOR */
+.top-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  z-index: 20;
+  margin-bottom: 5px;
+}
+
+.texto {
+  width: 55%;
+  color: #5a3e2b;
+  line-height: 1.4;
+}
+
+.texto b:first-child {
+  font-family: 'Dancing Script', cursive;
+  font-size: 38px;
+  color: #c44569;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.texto p {
+  font-size: 20px;
+  margin: 3px 0;
+  font-weight: 300;
+}
+
+.texto .fecha {
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  color: #c44569;
+  margin: 5px 0 3px 0;
+}
+
+#contador {
+  font-size: 18px;
+  font-weight: 500;
+  color: #6b4f3a;
+  background: rgba(255,240,235,0.8);
+  padding: 6px 14px;
+  border-radius: 40px;
+  display: inline-block;
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(255,255,255,0.5);
+  white-space: nowrap;
+}
+
+.frase-arriba {
+  font-family: 'Dancing Script', cursive;
+  font-size: 26px;
+  color: #c44569;
+  white-space: nowrap;
+  margin-top: 10px;
+  text-align: right;
+}
+
+/* SECCIÓN MEDIA - TODO CENTRADO */
+.mid-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex: 1;
+  position: relative;
+}
+
+/* CARTA CENTRADA ARRIBA */
+.carta {
+  width: 55%;
+  font-size: 16px;
+  color: #4a3b2f;
+  background: rgba(255,250,240,0.9);
+  padding: 16px 22px;
+  border-radius: 25px 8px 25px 8px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  border: 1px solid rgba(255,220,200,0.7);
+  font-weight: 300;
+  line-height: 1.5;
+  max-height: 180px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ÁRBOL CENTRADO */
+.tree-container {
+  position: relative;
+  width: 280px;
+  height: 350px;
+  margin: 0 auto;
+}
+
+.tree {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.trunk {
+  position: absolute;
+  bottom: 0;
+  left: 120px;
+  width: 35px;
+  height: 150px;
+  background: #8b5a2b;
+  border-radius: 12px 12px 4px 4px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+.copa { 
+  position: absolute; 
+  bottom: 130px; 
+  left: 55px; 
+  width: 170px; 
+  height: 170px; 
+  z-index: 3; 
+}
+
+.hoja1, .hoja2, .hoja3, .hoja4, .hoja5, .hoja6, .hoja7, .hoja8,
+.hoja9, .hoja10, .hoja11, .hoja12 {
+  position: absolute; 
+  font-size: 32px; 
+  color: #2e7d32;
+  filter: drop-shadow(2px 4px 6px rgba(0,40,0,0.2));
+}
+
+.hoja1 { top:0; left:20px; font-size:42px; transform: rotate(-5deg); }
+.hoja2 { top:15px; left:65px; font-size:45px; transform: rotate(10deg); }
+.hoja3 { top:40px; left:5px; font-size:38px; transform: rotate(15deg); }
+.hoja4 { top:45px; left:90px; font-size:40px; transform: rotate(-10deg); }
+.hoja5 { top:70px; left:30px; font-size:42px; transform: rotate(20deg); }
+.hoja6 { top:75px; left:105px; font-size:38px; transform: rotate(-15deg); }
+.hoja7 { top:100px; left:55px; font-size:40px; transform: rotate(5deg); }
+.hoja8 { top:105px; left:10px; font-size:36px; transform: rotate(-20deg); }
+.hoja9 { top:20px; left:120px; font-size:36px; transform: rotate(25deg); }
+.hoja10 { top:60px; left:130px; font-size:32px; transform: rotate(-25deg); }
+.hoja11 { top:130px; left:80px; font-size:34px; transform: rotate(30deg); }
+.hoja12 { top:135px; left:115px; font-size:30px; transform: rotate(-30deg); }
+
+/* CREDITOS - INFERIOR CENTRADO */
+.creditos {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: #7d5d44;
+  line-height: 1.7;
+  opacity: 0;
+  animation: mostrar 2s forwards;
+  animation-delay: 4s;
+  text-align: center;
+  background: rgba(255,240,235,0.8);
+  padding: 10px 25px;
+  border-radius: 30px 8px 30px 8px;
+  backdrop-filter: blur(3px);
+  font-weight: 400;
+  z-index: 25;
+  border: 1px solid rgba(255,220,200,0.5);
+  white-space: nowrap;
+}
+
+/* HOJAS Y CORAZONES */
+.hoja-cayendo { 
+  position: absolute; 
+  font-size: 22px; 
+  z-index: 10; 
+  color: #2e7d32;
+  animation: caerHoja 8s linear forwards; 
+  pointer-events: none; 
+}
+
+@keyframes caerHoja { 
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(700px) rotate(360deg) translateX(-60px); opacity: 0; } 
+}
+
+.corazon { 
+  position: absolute; 
+  font-size: 20px; 
+  z-index: 15; 
+  animation: caerCorazon 6s linear forwards;
+  pointer-events: none; 
+  filter: drop-shadow(0 2px 3px rgba(255,0,0,0.3)); 
+}
+
+@keyframes caerCorazon { 
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(700px) rotate(180deg) translateX(calc(-30px + 60px * var(--rand))); opacity: 0; } 
+}
+
+@keyframes mostrar { to { opacity: 1; } }
+
+/* BOTONES Y MENSAJE - DISCRETOS */
+.mensaje-opciones {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  color: #c44569;
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  text-align: right;
+  z-index: 60;
+  opacity: 0;
+  animation: mostrar 2s forwards;
+  animation-delay: 4s;
+  background: rgba(255,240,235,0.7);
+  padding: 12px 20px;
+  border-radius: 30px 8px 30px 8px;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255,220,200,0.5);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  max-width: 320px;
+}
+
+.mensaje-opciones p {
+  margin-bottom: 10px;
+  font-size: 22px;
+  color: #c44569;
+}
+
+.botones-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.mensaje-opciones button {
+  padding: 6px 20px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  background: white;
+  color: #c44569;
+  border: 1px solid #c44569;
+  opacity: 0.8;
+}
+
+.mensaje-opciones button:hover {
+  transform: scale(1.05);
+  opacity: 1;
+  background: #c44569;
+  color: white;
+}
+
+.mensaje-opciones button#btn-no {
+  background: transparent;
+  border: 1px solid #7d5d44;
+  color: #7d5d44;
+}
+
+.mensaje-opciones button#btn-no:hover {
+  background: #7d5d44;
+  color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .top-section { flex-direction: column; }
+  .texto { width: 100%; }
+  #contador { font-size: 16px; white-space: normal; }
+  .frase-arriba { font-size: 22px; white-space: normal; }
+  .carta { width: 90%; }
+  .creditos { white-space: normal; width: 90%; }
+  .mensaje-opciones {
+    bottom: 80px;
+    right: 10px;
+    left: 10px;
+    max-width: none;
+    text-align: center;
+  }
+  .botones-container {
+    justify-content: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- EFECTO "TE AMO" ANIMADO -->
+<canvas id="te-amo"></canvas>
+
+<div class="container">
+  <div class="top-section">
+    <div class="texto">
+      <b>Para el amor de mi vida</b>
+      <p>Si pudiera elegir un lugar seguro,<br>sería a tu lado ❤️</p>
+      <div class="fecha">Mi amor por ti comenzó hace...</div>
+      <div id="contador">285 días 17 horas 32 minutos 04 segundos</div>
+    </div>
+    <div class="frase-arriba">Te amaré por siempre y para siempre ❤️</div>
+  </div>
+
+  <div class="mid-section">
+    <div class="carta">
+      Perdón por mis errores que hicieron que pierdas la confianza en mí. Nunca fue mi intención que se diera todo de esta manera, pero lo sigo amando más que el primer día. Te pido una oportunidad para enmendar todo lo malo que hice y demostrarte que lo nuestro no fue solo una etapa, sino algo que durará toda la vida. ¿Me perdonas?
+    </div>
+
+    <div class="tree-container">
+      <div class="tree">
+        <div class="trunk"></div>
+        <div class="copa">
+          <div class="hoja1">🌿</div>
+          <div class="hoja2">🌿</div>
+          <div class="hoja3">🌿</div>
+          <div class="hoja4">🌿</div>
+          <div class="hoja5">🌿</div>
+          <div class="hoja6">🌿</div>
+          <div class="hoja7">🌿</div>
+          <div class="hoja8">🌿</div>
+          <div class="hoja9">🌿</div>
+          <div class="hoja10">🌿</div>
+          <div class="hoja11">🌿</div>
+          <div class="hoja12">🌿</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="creditos">
+    La persona más hermosa que conocí... La razón de muchas de mis sonrisas...<br>
+    La mujer que cambió mi mundo... Mi lugar favorito en el universo... Eres tú ❤️
+  </div>
+
+  <!-- MENSAJE Y BOTONES - CON EL NUEVO TEXTO -->
+  <div class="mensaje-opciones">
+    <p>Yo daría todo por vos, ¿estarías dispuesta a perdonarme?</p>
+    <div class="botones-container">
+      <button id="btn-si">Sí</button>
+      <button id="btn-no">No</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// --- CONTADOR ---
+let inicio = new Date("2025-06-04T00:00:00");
+function actualizarContador() {
+  let ahora = new Date();
+  let dif = ahora - inicio;
+  if (dif < 0) {
+    document.getElementById("contador").innerHTML = "0 días 00 horas 00 minutos 00 segundos";
+    return;
+  }
+  let dias = Math.floor(dif/(1000*60*60*24));
+  let horas = Math.floor((dif % (1000*60*60*24))/(1000*60*60));
+  let minutos = Math.floor((dif % (1000*60*60))/(1000*60));
+  let segundos = Math.floor((dif % (1000*60))/1000);
+  horas = horas<10?"0"+horas:horas;
+  minutos = minutos<10?"0"+minutos:minutos;
+  segundos = segundos<10?"0"+segundos:segundos;
+  document.getElementById("contador").innerHTML = dias+" días "+horas+" horas "+minutos+" minutos "+segundos+" segundos";
+}
+actualizarContador(); 
+setInterval(actualizarContador,1000);
+
+// --- EFECTO "TE AMO" ---
+const canvasTA = document.getElementById('te-amo');
+const ctxTA = canvasTA.getContext('2d');
+
+canvasTA.width = window.innerWidth;
+canvasTA.height = window.innerHeight;
+
+const frase = "TE AMO ❤️ ";
+const fontSizeTA = 28;
+const columnasTA = Math.floor(canvasTA.width / fontSizeTA);
+const dropsTA = new Array(columnasTA).fill(1);
+
+function dibujarTeAmo() {
+  ctxTA.fillStyle = "rgba(248,230,224,0.05)";
+  ctxTA.fillRect(0, 0, canvasTA.width, canvasTA.height);
+
+  ctxTA.fillStyle = "#c44569";
+  ctxTA.font = fontSizeTA + "px 'Dancing Script', cursive";
+
+  for (let i = 0; i < dropsTA.length; i++) {
+    const letra = frase[Math.floor(Math.random() * frase.length)];
+    ctxTA.fillText(letra, i * fontSizeTA, dropsTA[i] * fontSizeTA);
+
+    if (dropsTA[i] * fontSizeTA > canvasTA.height && Math.random() > 0.95) {
+      dropsTA[i] = 0;
+    }
+    dropsTA[i]++;
+  }
+}
+
+let animTA = setInterval(dibujarTeAmo, 50);
+
+// Ocultar el canvas después de 4 segundos y mostrar todo
+setTimeout(() => {
+  clearInterval(animTA);
+  canvasTA.style.display = "none";
+}, 4000);
+
+window.addEventListener("resize", () => {
+  canvasTA.width = window.innerWidth;
+  canvasTA.height = window.innerHeight;
+});
+
+// --- HOJAS Y CORAZONES (empiezan después de la animación) ---
+setTimeout(() => {
+  setInterval(crearHojaCayendo, 450);
+  setInterval(crearCorazon, 400);
+}, 4000);
+
+function crearHojaCayendo(){
+  let h=document.createElement("div");
+  h.className="hoja-cayendo";
+  let hojas=["🌿","🌱","🍃"];
+  h.innerHTML=hojas[Math.floor(Math.random()*hojas.length)];
+  
+  let treeContainer = document.querySelector('.tree-container');
+  if (treeContainer) {
+    let treeRect = treeContainer.getBoundingClientRect();
+    h.style.left = (treeRect.left + 40 + Math.random() * (treeRect.width - 80)) + "px";
+    h.style.top = (treeRect.top + 10 + Math.random() * 120) + "px";
+  } else {
+    h.style.left = "50%";
+    h.style.top = "200px";
+  }
+  
+  h.style.animationDuration = (5 + Math.random() * 5) + "s";
+  h.style.fontSize = (16 + Math.random() * 12) + "px";
+  document.body.appendChild(h);
+  setTimeout(() => { h.remove(); }, 10000);
+}
+
+function crearCorazon(){
+  let c = document.createElement("div");
+  c.className = "corazon";
+  let corazones = ["❤️","💖","💝","💕","💗"];
+  c.innerHTML = corazones[Math.floor(Math.random() * corazones.length)];
+  c.style.left = Math.random() * window.innerWidth + "px";
+  c.style.top = "-30px";
+  c.style.setProperty('--rand', Math.random());
+  c.style.animationDuration = (4 + Math.random() * 4) + "s";
+  c.style.fontSize = (14 + Math.random() * 12) + "px";
+  document.body.appendChild(c);
+  setTimeout(() => { c.remove(); }, 8000);
+}
+
+// --- BOTONES MENSAJE ---
+const btnSi = document.getElementById('btn-si');
+const btnNo = document.getElementById('btn-no');
+
+btnSi.addEventListener('click', () => {
+  alert("¡Te amo mi princesa! ❤️");
+  // Aquí más adelante puedes mostrar la foto
+});
+
+btnNo.addEventListener('click', () => {
+  alert("Está bien, lo comprendo. Di lo mejor de mí en esta relación 😢");
+});
+</script>
+</body>
+</html>
